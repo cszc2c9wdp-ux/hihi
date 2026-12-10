@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocole Boy Makeup — Guide Étape par Étape</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & VARIABLES CSS
+       Palette claire, sobre et ergonomique, 100 % autonome et hors ligne.
+       ===================================================================== */
+    :root {
+      --bg-page: #F7F5F2;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F1ECE6;
+      --bg-accent-soft: #FDF2EE;
+      --bg-sage-soft: #ECF5F1;
+      --border-light: #E5DFD7;
+      --border-mid: #D3C9BE;
+      --text-primary: #1C1917;
+      --text-secondary: #575049;
+      --text-muted: #787067;
+      --accent: #B85A3F;
+      --accent-hover: #9C4830;
+      --sage: #2C6E5D;
+      --sage-hover: #22584A;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 4px 18px rgba(28, 25, 23, 0.045);
+      --shadow-nav: 0 -6px 22px rgba(28, 25, 23, 0.06);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      padding-bottom: 92px;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* =====================================================================
+       EN-TÊTE & CONTENEUR PRINCIPAL
+       ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background-color: var(--bg-accent-soft);
+      color: var(--accent);
+      border: 1px solid #EED1C6;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .main-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 18px 28px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeSlide 0.18s ease-out;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =====================================================================
+       CARTES & BADGES COMMUNS
+       ===================================================================== */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    .card-subtitle {
+      margin: 0 0 16px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-accent {
+      background-color: var(--bg-accent-soft);
+      color: var(--accent);
+      border: 1px solid #EED1C6;
+    }
+
+    .badge-sage {
+      background-color: var(--bg-sage-soft);
+      color: var(--sage);
+      border: 1px solid #C6E2D7;
+    }
+
+    .badge-neutral {
+      background-color: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    /* =====================================================================
+       VUE 1 : ACCUEIL / SÉLECTION (ÉPURÉE)
+       ===================================================================== */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .selector-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mode-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-page);
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mode-card:hover {
+      border-color: var(--border-mid);
+      background-color: #FFFFFF;
+    }
+
+    .mode-card.selected {
+      background-color: var(--bg-accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .mode-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-card-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+
+    .mode-card-short {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .style-summary-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .style-summary-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .style-summary-text {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .style-summary-meta {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-start {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-start:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* =====================================================================
+       VUE 2 : ÉTAPES PAS À PAS
+       ===================================================================== */
+    .stepper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--border-light);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--accent);
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .step-jump-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .step-jump-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-jump-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .step-jump-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .step-jump-btn.completed:not(.active) {
+      background-color: var(--bg-sage-soft);
+      border-color: #C2E0D4;
+      color: var(--sage);
+    }
+
+    .step-heading-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .step-body-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (min-width: 680px) {
+      .step-body-grid {
+        grid-template-columns: 230px 1fr;
+      }
+    }
+
+    .svg-box {
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .face-svg {
+      width: 100%;
+      max-width: 185px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .svg-caption {
+      margin-top: 8px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .info-block {
+      background-color: #FCFBF9;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+    }
+
+    .info-block-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .info-block-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .info-block-sub {
+      margin: 4px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+    }
+
+    .gesture-list {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.95rem;
+    }
+
+    .brush-link-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .btn-inline-link {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .step-nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-step-nav {
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid var(--border-mid);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+
+    .btn-step-nav:hover:not(:disabled) {
+      background-color: var(--bg-subtle);
+    }
+
+    .btn-step-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-step-nav.next-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-step-nav.next-primary:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    /* =====================================================================
+       VUE 3 : PINCEAUX NOCIBÉ
+       ===================================================================== */
+    .brushes-topbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-clear-filter {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-mid);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brushes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .brushes-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .brush-item-btn {
+      text-align: left;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background-color: var(--bg-page);
+      transition: all 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brush-item-btn:hover {
+      border-color: var(--border-mid);
+      background-color: #FFFFFF;
+    }
+
+    .brush-item-btn.selected {
+      background-color: var(--bg-accent-soft);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .brush-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brush-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brush-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .brush-title {
+      margin: 1px 0 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .brush-desc {
+      margin: 0;
+      font-size: 0.8875rem;
+      color: var(--text-secondary);
+    }
+
+    .brush-steps-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .linked-steps-panel {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .linked-steps-title {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .linked-step-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .linked-step-row {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.16s ease;
+    }
+
+    .linked-step-row.highlighted {
+      border-color: var(--accent);
+      background-color: var(--bg-accent-soft);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .linked-step-row.dimmed {
+      opacity: 0.48;
+    }
+
+    .linked-step-info strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .linked-step-info span {
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-open-step {
+      padding: 7px 12px;
+      border-radius: 8px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-mid);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* =====================================================================
+       VUE 4 : CHECKLIST & BONNES PRATIQUES
+       ===================================================================== */
+    .checklist-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .btn-reset {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-mid);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .btn-reset:hover {
+      background-color: #E5DDD3;
+    }
+
+    .checklist-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: #FCFBF9;
+    }
+
+    .checklist-row.is-checked {
+      background-color: var(--bg-sage-soft);
+      border-color: #C2E0D4;
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .checklist-label input[type="checkbox"] {
+      width: 21px;
+      height: 21px;
+      accent-color: var(--sage);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist-row.is-checked .checklist-text {
+      text-decoration: line-through;
+      color: var(--sage);
+    }
+
+    .rules-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .rules-list {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .rule-box {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      background-color: #FCFBF9;
+    }
+
+    .rule-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .rule-title {
+      margin: 0 0 4px;
+      font-size: 0.975rem;
+      font-weight: 700;
+    }
+
+    .rule-desc {
+      margin: 0;
+      font-size: 0.8875rem;
+      color: var(--text-secondary);
+    }
+
+    /* =====================================================================
+       BARRE D'ONGLETS FIXE EN BAS
+       ===================================================================== */
+    .bottom-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background-color: var(--bg-card);
+      border-top: 1px solid var(--border-light);
+      box-shadow: var(--shadow-nav);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-tabbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tab-item {
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: color 0.15s ease;
+    }
+
+    .tab-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tab-item.active {
+      color: var(--accent);
+    }
+
+    .tab-item.active svg {
+      stroke-width: 2.3;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="topbar-eyebrow">Guide Hors Ligne</div>
+        <h1 class="topbar-title">Protocole Boy Makeup</h1>
+      </div>
+      <div id="topbar-mode-badge" class="topbar-badge">Boy Makeup Pur</div>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- =================================================================
+         VUE 1 : ACCUEIL / SÉLECTION (UNIQUEMENT SÉLECTEUR + RÉSUMÉ + START)
+         ================================================================= -->
+    <section id="view-accueil" class="view-section active" aria-label="Accueil et sélection du style">
+      <div class="card">
+        <h2 class="card-title">Choisis ton type de makeup</h2>
+        <p class="card-subtitle">Sélectionne l'ambiance souhaitée avant de lancer le guidage.</p>
+
+        <div class="selector-grid" role="radiogroup" aria-label="Type de makeup">
+          <button type="button" id="select-boy" class="mode-card selected" onclick="selectMakeupMode('boy')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">Boy Makeup Pur</span>
+              <span class="badge badge-accent">Naturel &amp; net</span>
+            </div>
+            <p class="mode-card-short">Rendu peau nue structuré, blush discret vers les tempes et lèvres satinées douces.</p>
+          </button>
+
+          <button type="button" id="select-sunburn" class="mode-card" onclick="selectMakeupMode('sunburn')">
+            <div class="mode-card-top">
+              <span class="mode-card-name">Option Sunburn Cute</span>
+              <span class="badge badge-neutral">Effet soleil</span>
+            </div>
+            <p class="mode-card-short">Rouge cerise frais sur les pommettes et l'arête du nez pour un effet coup de soleil.</p>
+          </button>
+        </div>
+
+        <div class="style-summary-box">
+          <div class="style-summary-label">Résumé du style sélectionné</div>
+          <p id="style-summary-text" class="style-summary-text"></p>
+          <p id="style-summary-shades" class="style-summary-meta"></p>
+        </div>
+
+        <button type="button" class="btn-start" onclick="startStepOne()">
+          <span>Démarrer l'étape 1</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VUE 2 : ÉTAPES PAS À PAS (6 ÉTAPES SÉQUENTIELLES)
+         ================================================================= -->
+    <section id="view-etapes" class="view-section" aria-label="Étapes pas à pas">
+      <div class="card">
+        <div class="stepper-header">
+          <span id="step-progress-label">Étape 1 sur 6</span>
+          <span id="step-done-pill" class="badge badge-sage">0 / 6 cochées</span>
+        </div>
+        <div class="progress-bar-track">
+          <div id="step-progress-fill" class="progress-bar-fill" style="width: 16.66%;"></div>
+        </div>
+        <div id="step-jump-row" class="step-jump-row" aria-label="Aller à une étape"></div>
+      </div>
+
+      <div class="card">
+        <div class="step-heading-bar">
+          <h2 id="step-main-title" class="step-title">Teint</h2>
+          <span id="step-mode-tag" class="badge badge-accent">Boy Makeup Pur</span>
+        </div>
+
+        <div class="step-body-grid">
+          <!-- Schéma SVG du visage selon l'étape et le mode -->
+          <div class="svg-box">
+            <svg id="face-diagram-svg" class="face-svg" viewBox="0 0 220 260" aria-label="Schéma de placement sur le visage">
+              <defs>
+                <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+                  <feGaussianBlur stdDeviation="3.5" />
+                </filter>
+              </defs>
+
+              <!-- Cou & épaules -->
+              <path d="M84,196 L84,235 Q110,246 136,235 L136,196" fill="#EFE9E2" stroke="#A6998C" stroke-width="1.6"/>
+              <path d="M44,254 Q68,228 84,228 L136,228 Q152,228 176,254" fill="none" stroke="#A6998C" stroke-width="1.6"/>
+
+              <!-- Contour visage -->
+              <path d="M56,92 C56,50 80,30 110,30 C140,30 164,50 164,92 L162,146 C160,170 146,190 126,204 Q110,213 94,204 C74,190 60,170 58,146 Z"
+                    fill="#FCF9F6" stroke="#8C7E70" stroke-width="1.8"/>
+
+              <!-- Cheveux courts -->
+              <path d="M55,90 C54,56 72,25 110,24 C148,25 166,56 165,90 C161,68 146,52 110,52 C74,52 59,68 55,90 Z"
+                    fill="#3C332D"/>
+
+              <!-- Sourcils -->
+              <path d="M70,95 Q84,90 98,94" fill="none" stroke="#3C332D" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M150,95 Q136,90 122,94" fill="none" stroke="#3C332D" stroke-width="3.4" stroke-linecap="round"/>
+
+              <!-- Yeux -->
+              <ellipse cx="84" cy="107" rx="9" ry="4.5" fill="#FFFFFF" stroke="#5C5249" stroke-width="1.4"/>
+              <circle cx="84" cy="107" r="2.6" fill="#3C332D"/>
+              <ellipse cx="136" cy="107" rx="9" ry="4.5" fill="#FFFFFF" stroke="#5C5249" stroke-width="1.4"/>
+              <circle cx="136" cy="107" r="2.6" fill="#3C332D"/>
+
+              <!-- Nez -->
+              <path d="M107,102 L105,140 Q110,146 115,140 L113,102" fill="none" stroke="#8C7E70" stroke-width="1.4" stroke-linecap="round"/>
+
+              <!-- Bouche -->
+              <path d="M95,168 Q103,164 110,166 Q117,164 125,168 Q117,176 110,176 Q103,176 95,168 Z"
+                    fill="#E5C5C0" stroke="#7A5A56" stroke-width="1.3"/>
+              <line x1="96" y1="168" x2="124" y2="168" stroke="#7A5A56" stroke-width="1.1"/>
+
+              <!-- Calque 1 : Teint / Anti-cernes -->
+              <g id="svg-step-0" class="svg-step-group">
+                <ellipse cx="84" cy="115" rx="11" ry="4.5" fill="#B85A3F" opacity="0.55" filter="url(#softGlow)"/>
+                <ellipse cx="136" cy="115" rx="11" ry="4.5" fill="#B85A3F" opacity="0.55" filter="url(#softGlow)"/>
+                <circle cx="101" cy="141" r="4.5" fill="#B85A3F" opacity="0.5" filter="url(#softGlow)"/>
+                <circle cx="119" cy="141" r="4.5" fill="#B85A3F" opacity="0.5" filter="url(#softGlow)"/>
+                <ellipse cx="110" cy="188" rx="10" ry="5" fill="#B85A3F" opacity="0.45" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 2 : Bronzer en "3" -->
+              <g id="svg-step-1" class="svg-step-group" style="display:none;">
+                <path d="M64,72 Q58,92 64,112 Q80,126 88,134 Q68,134 62,154 Q70,184 94,200"
+                      fill="none" stroke="#B85A3F" stroke-width="8" stroke-linecap="round" opacity="0.65" filter="url(#softGlow)"/>
+                <path d="M156,72 Q162,92 156,112 Q140,126 132,134 Q152,134 158,154 Q150,184 126,200"
+                      fill="none" stroke="#B85A3F" stroke-width="8" stroke-linecap="round" opacity="0.65" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 3A : Blush Boy Makeup Pur -->
+              <g id="svg-step-2-boy" class="svg-step-group" style="display:none;">
+                <path d="M68,132 Q80,125 90,129" fill="none" stroke="#B85A3F" stroke-width="8.5" stroke-linecap="round" opacity="0.78" filter="url(#softGlow)"/>
+                <path d="M152,132 Q140,125 130,129" fill="none" stroke="#B85A3F" stroke-width="8.5" stroke-linecap="round" opacity="0.78" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 3B : Blush Sunburn Cute (en W sur pommettes + arête du nez) -->
+              <g id="svg-step-2-sunburn" class="svg-step-group" style="display:none;">
+                <path d="M70,129 Q88,132 110,128 Q132,132 150,129"
+                      fill="none" stroke="#C94A5A" stroke-width="9" stroke-linecap="round" opacity="0.82" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 4A : Highlighter Boy Makeup Pur -->
+              <g id="svg-step-3-boy" class="svg-step-group" style="display:none;">
+                <path d="M70,121 Q81,119 90,122" fill="none" stroke="#D99B26" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+                <path d="M150,121 Q139,119 130,122" fill="none" stroke="#D99B26" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+                <path d="M72,90 Q83,88 94,90" fill="none" stroke="#D99B26" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)"/>
+                <path d="M148,90 Q137,88 126,90" fill="none" stroke="#D99B26" stroke-width="3" stroke-linecap="round" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 4B : Highlighter Sunburn (+ bout du nez) -->
+              <g id="svg-step-3-sunburn" class="svg-step-group" style="display:none;">
+                <path d="M70,121 Q81,119 90,122" fill="none" stroke="#D99B26" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+                <path d="M150,121 Q139,119 130,122" fill="none" stroke="#D99B26" stroke-width="4" stroke-linecap="round" filter="url(#softGlow)"/>
+                <circle cx="110" cy="141" r="4" fill="#D99B26" opacity="0.88" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 5 : Lèvres -->
+              <g id="svg-step-4" class="svg-step-group" style="display:none;">
+                <path d="M93,167 Q103,162 110,165 Q117,162 127,167 Q118,178 110,178 Q102,178 93,167 Z"
+                      fill="#B85A3F" opacity="0.72" filter="url(#softGlow)"/>
+              </g>
+
+              <!-- Calque 6 : Sourcils -->
+              <g id="svg-step-5" class="svg-step-group" style="display:none;">
+                <path d="M69,95 Q84,89 99,94" fill="none" stroke="#2C6E5D" stroke-width="5" stroke-linecap="round" opacity="0.72" filter="url(#softGlow)"/>
+                <path d="M151,95 Q136,89 121,94" fill="none" stroke="#2C6E5D" stroke-width="5" stroke-linecap="round" opacity="0.72" filter="url(#softGlow)"/>
+              </g>
+            </svg>
+            <div id="step-svg-caption" class="svg-caption"></div>
+          </div>
+
+          <!-- Détails produit, teinte, pinceau et gestes -->
+          <div>
+            <div class="info-block">
+              <div class="info-block-label">Produit &amp; Teintes (Peau médium mate dorée)</div>
+              <p id="step-product-title" class="info-block-text"></p>
+              <p id="step-product-shades" class="info-block-sub"></p>
+            </div>
+
+            <ol id="step-gestures-list" class="gesture-list"></ol>
+
+            <div class="brush-link-banner">
+              <div>
+                <strong>Pinceau conseillé :</strong> <span id="step-brush-label"></span>
+              </div>
+              <button type="button" class="btn-inline-link" onclick="openBrushViewForCurrentStep()">
+                Voir dans Pinceaux
+              </button>
+            </div>
+
+            <div class="step-nav-buttons">
+              <button type="button" id="btn-prev-step" class="btn-step-nav" onclick="changeStep(currentStep - 1)">
+                ← Précédent
+              </button>
+              <button type="button" id="btn-next-step" class="btn-step-nav next-primary" onclick="changeStep(currentStep + 1)">
+                Étape suivante →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VUE 3 : PINCEAUX NOCIBÉ (4 MINI-PINCEAUX + MISE EN ÉVIDENCE ÉTAPES)
+         ================================================================= -->
+    <section id="view-pinceaux" class="view-section" aria-label="Pinceaux Nocibé">
+      <div class="card">
+        <div class="brushes-topbar">
+          <div>
+            <h2 class="card-title">Kit 4 Mini-Pinceaux Nocibé</h2>
+            <p class="card-subtitle" style="margin-bottom:0;">Clique sur un pinceau pour mettre en évidence les étapes associées.</p>
+          </div>
+          <button type="button" id="btn-reset-brush" class="btn-clear-filter" style="display:none;" onclick="selectBrushFilter(null)">
+            Tout afficher
+          </button>
+        </div>
+
+        <div id="brushes-grid" class="brushes-grid"></div>
+
+        <div class="linked-steps-panel">
+          <h3 id="linked-steps-heading" class="linked-steps-title">Étapes du protocole (toutes)</h3>
+          <div id="linked-steps-list" class="linked-step-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VUE 4 : CHECKLIST & BONNES PRATIQUES
+         ================================================================= -->
+    <section id="view-checklist" class="view-section" aria-label="Checklist et bonnes pratiques">
+      <div class="card">
+        <div class="checklist-top">
+          <div>
+            <h2 class="card-title">Checklist de la routine</h2>
+            <p id="checklist-counter-sub" class="card-subtitle" style="margin-bottom:0;">0 sur 6 étapes cochées</p>
+          </div>
+          <button type="button" class="btn-reset" onclick="resetChecklist()">Réinitialiser</button>
+        </div>
+
+        <div id="checklist-container" class="checklist-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Rappels clés &amp; bonnes pratiques</h2>
+        <p class="card-subtitle">Réflexes indispensables pour un rendu naturel et durable.</p>
+
+        <div class="rules-list">
+          <div class="rule-box">
+            <div class="rule-tag">Ordre des textures</div>
+            <h3 class="rule-title">Liquide ou crème avant la poudre</h3>
+            <p class="rule-desc">Pose toujours tes produits fluides ou crèmes en premier et laisse reposer 1 à 2 minutes avant le bronzer ou le blush poudre.</p>
+          </div>
+
+          <div class="rule-box">
+            <div class="rule-tag">Pigmentation</div>
+            <h3 class="rule-title">Main légère &amp; déchargement</h3>
+            <p class="rule-desc">Tapote toujours ton pinceau sur le dos de ta main avant de toucher le visage afin d'éviter un surplus de matière.</p>
+          </div>
+
+          <div class="rule-box">
+            <div class="rule-tag">Application</div>
+            <h3 class="rule-title">Estompe douce en tapotant</h3>
+            <p class="rule-desc">Tapote délicatement pour fondre les bords (anti-cernes, blush, enlumineur, crayon à lèvres) sans frotter à sec.</p>
+          </div>
+
+          <div class="rule-box">
+            <div class="rule-tag">Finition &amp; hygiène</div>
+            <h3 class="rule-title">Mouchoir &amp; pinceaux propres</h3>
+            <p class="rule-desc">Pince un mouchoir sur les lèvres après l'huile pour un fini satiné naturel, et nettoie tes pinceaux régulièrement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRE DE NAVIGATION EN BAS (4 VUES) -->
+  <nav class="bottom-tabbar" aria-label="Navigation principale">
+    <div class="bottom-tabbar-inner">
+      <button type="button" id="tab-accueil" class="tab-item active" onclick="switchView('accueil')">
+        <svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>Accueil</span>
+      </button>
+
+      <button type="button" id="tab-etapes" class="tab-item" onclick="switchView('etapes')">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><circle cx="18" cy="18" r="2.5"/></svg>
+        <span>Étapes</span>
+      </button>
+
+      <button type="button" id="tab-pinceaux" class="tab-item" onclick="switchView('pinceaux')">
+        <svg viewBox="0 0 24 24"><path d="M18 3l3 3-9 9-4 1 1-4 9-9z"/><path d="M5 19c2.5 0 4-1.5 4-3.5"/></svg>
+        <span>Pinceaux</span>
+      </button>
+
+      <button type="button" id="tab-checklist" class="tab-item" onclick="switchView('checklist')">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        <span>Checklist</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /* =====================================================================
+       DONNÉES DU PROTOCOLE
+       ===================================================================== */
+    const STORAGE_KEY_MODE = 'boy_makeup_mode_v3';
+    const STORAGE_KEY_CHECKLIST = 'boy_makeup_checklist_v3';
+
+    const MODE_SUMMARIES = {
+      boy: {
+        badge: 'Boy Makeup Pur',
+        summary: 'Effet peau nue net, structuré et indétectable : mâchoire dessinée au bronzer, blush fondu haut vers les tempes et lèvres satinées douces.',
+        shades: 'Teintes clés : base Erborian Doré / Sephora 33 / NYX Bare With Me 05–5.5 • Bronzer 03–04 • Blush 08 Getting Butta ou 09 Feeling Butta • Lèvres Soft-Spoken + Newsfeed.'
+      },
+      sunburn: {
+        badge: 'Option Sunburn Cute',
+        summary: 'Effet coup de soleil frais et naturel : blush rouge cerise posé en travers des pommettes et de l\'arête du nez, avec une touche de lumière sur le bout du nez.',
+        shades: 'Teintes clés : base Erborian Doré / Sephora 33 / NYX Bare With Me 05–5.5 • Bronzer 03–04 • Blush 5.5 Butta Cherry Pop • Highlighter Bright and Butta / 01 No. 1 Butta.'
+      }
+    };
+
+    const BRUSHES_DATA = [
+      {
+        id: 1,
+        order: 'Pinceau #1 (Gauche)',
+        name: 'Gros rond poudre / bronzer',
+        role: 'Diffuse le bronzer (et fixe légèrement la zone T si besoin)',
+        steps: [1],
+        brushText: '#1 — Gros rond poudre / bronzer',
+        icon: 'round'
+      },
+      {
+        id: 2,
+        order: 'Pinceau #2 (2e)',
+        name: 'Gros biseauté blush',
+        role: 'Applique et estompe le blush sur les pommettes',
+        steps: [2],
+        brushText: '#2 — Gros biseauté blush',
+        icon: 'angled'
+      },
+      {
+        id: 3,
+        order: 'Pinceau #3 (3e)',
+        name: 'Petit flouteur highlighter / estompe',
+        role: 'Pose l\'enlumineur avec précision et fond les petites zones',
+        steps: [0, 3],
+        brushText: '#3 — Petit flouteur highlighter / estompe',
+        icon: 'fluffy'
+      },
+      {
+        id: 4,
+        order: 'Pinceau #4 (Droite)',
+        name: 'Petit plat anti-cernes / lèvres',
+        role: 'Dépose l\'anti-cernes ciblé et floute le crayon à lèvres vers l\'intérieur',
+        steps: [0, 4],
+        brushText: '#4 — Petit plat anti-cernes / lèvres',
+        icon: 'flat'
+      }
+    ];
+
+    const STEPS_DATA = [
+      {
+        index: 0,
+        shortTitle: '1. Teint',
+        title: 'Teint',
+        brushIds: [4, 3],
+        brushLabel: '#4 Petit plat anti-cernes / lèvres (et #3 Flouteur / doigt)',
+        captionBoy: 'Zone : cernes, ailes du nez et menton',
+        captionSunburn: 'Zone : cernes, ailes du nez et menton',
+        productTitle: 'Base Erborian Doré / Sephora Best Skin Ever 33 ou NYX Bare With Me Concealer Serum',
+        productShades: 'Teinte 33 (Sephora) ou 05 Golden / 5.5 Medium Golden (NYX) à la carnation exacte de la peau.',
+        gestures: [
+          'Applique un voile fin de BB crème Doré si souhaité, ou travaille directement l\'anti-cernes à ta carnation.',
+          'Dépose de petites touches avec le pinceau plat (#4) sous les yeux, sur les ailes du nez et le menton.',
+          'Estompe en tapotant au doigt (ou avec le pinceau #3) sans frotter, puis laisse poser 1 à 2 minutes avant les poudres.'
+        ]
+      },
+      {
+        index: 1,
+        shortTitle: '2. Bronzer',
+        title: 'Bronzer',
+        brushIds: [1],
+        brushLabel: '#1 Gros rond poudre / bronzer',
+        captionBoy: 'Zone : forme en « 3 » (tempes, joues, mâchoire)',
+        captionSunburn: 'Zone : contours en « 3 » pour structurer',
+        productTitle: 'NYX Buttermelt Bronzer',
+        productShades: 'Teinte 03 Deserve Butta ou 04 Butta Biscuit (peau médium mate dorée).',
+        gestures: [
+          'Prélève un peu de matière avec le gros pinceau rond (#1) et tapote sur le dos de ta main pour retirer l\'excédent.',
+          'Balaye en forme de « 3 » : tempes → juste sous l\'os de la pommette → ligne de la mâchoire.',
+          'Fond les bords vers le cou pour garder un rendu naturel et masculin.'
+        ]
+      },
+      {
+        index: 2,
+        shortTitle: '3. Blush',
+        title: 'Blush',
+        brushIds: [2],
+        brushLabel: '#2 Gros biseauté blush',
+        getCaption(mode) {
+          return mode === 'sunburn'
+            ? 'Zone Sunburn : pommettes + arête du nez'
+            : 'Zone Boy Pur : extérieur pommettes vers tempes';
+        },
+        getProductTitle(mode) {
+          return mode === 'sunburn'
+            ? 'NYX Buttermelt Blush — Effet Sunburn Cute'
+            : 'NYX Buttermelt Blush — Effet Boy Makeup Pur';
+        },
+        getProductShades(mode) {
+          return mode === 'sunburn'
+            ? 'Teinte 5.5 Butta Cherry Pop (rouge cerise mat) ou 09 Feeling Butta — main très légère.'
+            : 'Teinte 08 Getting Butta ou 09 Feeling Butta (ton chaud fondu sans démarcation).';
+        },
+        getGestures(mode) {
+          if (mode === 'sunburn') {
+            return [
+              'Effleure le blush avec le gros pinceau biseauté (#2) et tapote bien l\'excédent sur le dos de ta main.',
+              'Passe le pinceau sur le haut des pommettes en traversant l\'arête du nez pour l\'effet coup de soleil.',
+              'Estompe doucement en tapotant pour garder une diffusion fraîche et légère.'
+            ];
+          }
+          return [
+            'Effleure le blush avec le gros pinceau biseauté (#2) et tapote l\'excédent sur le dos de ta main.',
+            'Pose la matière uniquement sur l\'extérieur des pommettes en remontant vers les tempes.',
+            'Fonds le bord avec le bronzer déjà posé, sans descendre sur la joue ni mettre sur le nez.'
+          ];
+        }
+      },
+      {
+        index: 3,
+        shortTitle: '4. Highlighter',
+        title: 'Highlighter',
+        brushIds: [3],
+        brushLabel: '#3 Petit flouteur highlighter / estompe (ou doigt)',
+        getCaption(mode) {
+          return mode === 'sunburn'
+            ? 'Zone Sunburn : haut pommettes + bout du nez'
+            : 'Zone Boy Pur : haut pommettes + arcade sourcilière';
+        },
+        productTitle: 'NYX Buttermelt Highlighter',
+        productShades: 'Teinte Bright and Butta ou 01 No. 1 Butta.',
+        getGestures(mode) {
+          if (mode === 'sunburn') {
+            return [
+              'Prélève une micro-touche avec le petit pinceau flouteur (#3) ou le bout du doigt.',
+              'Tapote sur le haut de l\'os de la pommette et sous l\'arcade sourcilière.',
+              'Ajoute une petite touche légère sur le bout du nez pour un éclat frais.'
+            ];
+          }
+          return [
+            'Prélève une micro-touche avec le petit pinceau flouteur (#3) ou le bout du doigt.',
+            'Tapote uniquement sur le haut de l\'os de la pommette et sous l\'arcade sourcilière.',
+            'Évite le bout du nez et l\'arc de Cupidon pour un rendu discret de près.'
+          ];
+        }
+      },
+      {
+        index: 4,
+        shortTitle: '5. Lèvres',
+        title: 'Lèvres',
+        brushIds: [4],
+        brushLabel: '#4 Petit plat anti-cernes / lèvres (+ doigt et mouchoir)',
+        captionBoy: 'Zone : contour flouté + centre hydraté naturel',
+        captionSunburn: 'Zone : contour flouté + centre hydraté naturel',
+        productTitle: 'NYX Suede Matte Lip Liner + NYX Fat Oil Lip Drip',
+        productShades: 'Crayon 04 Soft-Spoken + Huile 07 Newsfeed (ou alternative hydratante Nocibé).',
+        gestures: [
+          'Trace légèrement le contour des lèvres avec le crayon 04 Soft-Spoken.',
+          'Floute le trait vers l\'intérieur de la bouche avec le petit pinceau plat (#4) ou le doigt.',
+          'Pose une fine touche de Fat Oil 07 Newsfeed au centre, pince les lèvres, puis tapote avec un mouchoir.'
+        ]
+      },
+      {
+        index: 5,
+        shortTitle: '6. Sourcils',
+        title: 'Sourcils',
+        brushIds: [],
+        brushLabel: 'Goupillon du gel sourcils (+ crayon yeux si souhaité)',
+        captionBoy: 'Zone : sourcils brossés vers le haut',
+        captionSunburn: 'Zone : sourcils brossés vers le haut',
+        productTitle: 'NYX The Brow Glue (et crayon noir Vivid Rich Always Onyx en option)',
+        productShades: 'Gel transparent pour sourcils + noir intense en ras de cils discret.',
+        gestures: [
+          'Brosse les sourcils vers le haut et l\'extérieur avec NYX The Brow Glue pour structurer le regard.',
+          'Si souhaité, passe le crayon noir très finement à la racine des cils supérieurs.',
+          'Vérifie l\'ensemble à la lumière naturelle avant de sortir.'
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       ÉTAT DE L'APPLICATION
+       ===================================================================== */
+    let currentView = 'accueil';
+    let currentMode = 'boy';
+    let currentStep = 0;
+    let selectedBrushId = null;
+    let checkedSteps = new Set();
+
+    function loadSavedData() {
+      try {
+        const savedMode = localStorage.getItem(STORAGE_KEY_MODE);
+        if (savedMode === 'boy' || savedMode === 'sunburn') {
+          currentMode = savedMode;
+        }
+        const rawChecklist = JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKLIST) || '[]');
+        if (Array.isArray(rawChecklist)) {
+          checkedSteps = new Set(
+            rawChecklist.filter(n => Number.isInteger(n) && n >= 0 && n < STEPS_DATA.length)
+          );
+        }
+      } catch (err) {
+        // Continuer sans stockage si indisponible
+      }
+    }
+
+    function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MODE, currentMode);
+        localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(Array.from(checkedSteps)));
+      } catch (err) {
+        // Continuer sans stockage si indisponible
+      }
+    }
+
+    /* =====================================================================
+       NAVIGATION ENTRE VUES
+       ===================================================================== */
+    function switchView(viewName) {
+      currentView = viewName;
+
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.tab-item').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      const activeTab = document.getElementById(`tab-${viewName}`);
+      if (activeTab) {
+        activeTab.classList.add('active');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startStepOne() {
+      currentStep = 0;
+      renderStepView();
+      switchView('etapes');
+    }
+
+    function goToStepFromOutside(stepIndex) {
+      if (stepIndex < 0 || stepIndex >= STEPS_DATA.length) return;
+      currentStep = stepIndex;
+      renderStepView();
+      switchView('etapes');
+    }
+
+    function openBrushViewForCurrentStep() {
+      const step = STEPS_DATA[currentStep];
+      if (step && Array.isArray(step.brushIds) && step.brushIds.length > 0) {
+        selectedBrushId = step.brushIds[0];
+      } else {
+        selectedBrushId = null;
+      }
+      renderBrushesView();
+      switchView('pinceaux');
+    }
+
+    /* =====================================================================
+       VUE 1 : SÉLECTION DU TYPE DE MAKEUP
+       ===================================================================== */
+    function selectMakeupMode(mode) {
+      if (mode !== 'boy' && mode !== 'sunburn') return;
+      currentMode = mode;
+      persistData();
+      renderModeUI();
+      renderStepView();
+    }
+
+    function renderModeUI() {
+      const isBoy = currentMode === 'boy';
+      const info = MODE_SUMMARIES[currentMode];
+
+      document.getElementById('topbar-mode-badge').textContent = info.badge;
+
+      const btnBoy = document.getElementById('select-boy');
+      const btnSun = document.getElementById('select-sunburn');
+
+      btnBoy.classList.toggle('selected', isBoy);
+      btnSun.classList.toggle('selected', !isBoy);
+
+      btnBoy.querySelector('.badge').className = isBoy ? 'badge badge-accent' : 'badge badge-neutral';
+      btnSun.querySelector('.badge').className = !isBoy ? 'badge badge-accent' : 'badge badge-neutral';
+
+      document.getElementById('style-summary-text').textContent = info.summary;
+      document.getElementById('style-summary-shades').textContent = info.shades;
+    }
+
+    /* =====================================================================
+       VUE 2 : ÉTAPES PAS À PAS
+       ===================================================================== */
+    function changeStep(nextIndex) {
+      if (nextIndex < 0 || nextIndex >= STEPS_DATA.length) return;
+      currentStep = nextIndex;
+      renderStepView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStepView() {
+      const step = STEPS_DATA[currentStep];
+      const total = STEPS_DATA.length;
+
+      document.getElementById('step-progress-label').textContent = `Étape ${step.index + 1} sur ${total}`;
+      document.getElementById('step-done-pill').textContent = `${checkedSteps.size} / ${total} cochées`;
+      document.getElementById('step-progress-fill').style.width = `${((currentStep + 1) / total) * 100}%`;
+
+      document.getElementById('step-jump-row').innerHTML = STEPS_DATA.map((s, idx) => {
+        const classes = ['step-jump-btn'];
+        if (idx === currentStep) classes.push('active');
+        if (checkedSteps.has(idx) && idx !== currentStep) classes.push('completed');
+        const prefix = checkedSteps.has(idx) && idx !== currentStep ? '✓ ' : '';
+        return `<button type="button" class="${classes.join(' ')}" onclick="changeStep(${idx})">${prefix}${escapeHtml(s.shortTitle)}</button>`;
+      }).join('');
+
+      document.getElementById('step-main-title').textContent = step.title;
+      document.getElementById('step-mode-tag').textContent = MODE_SUMMARIES[currentMode].badge;
+
+      // Mise à jour du calque SVG actif
+      document.querySelectorAll('.svg-step-group').forEach(grp => {
+        grp.style.display = 'none';
+      });
+
+      let layerId = `svg-step-${step.index}`;
+      if (step.index === 2) {
+        layerId = currentMode === 'sunburn' ? 'svg-step-2-sunburn' : 'svg-step-2-boy';
+      } else if (step.index === 3) {
+        layerId = currentMode === 'sunburn' ? 'svg-step-3-sunburn' : 'svg-step-3-boy';
+      }
+
+      const activeLayer = document.getElementById(layerId);
+      if (activeLayer) {
+        activeLayer.style.display = 'block';
+      }
+
+      const caption = typeof step.getCaption === 'function'
+        ? step.getCaption(currentMode)
+        : (currentMode === 'sunburn' ? step.captionSunburn : step.captionBoy);
+      document.getElementById('step-svg-caption').textContent = caption;
+
+      const prodTitle = typeof step.getProductTitle === 'function'
+        ? step.getProductTitle(currentMode)
+        : step.productTitle;
+      const prodShades = typeof step.getProductShades === 'function'
+        ? step.getProductShades(currentMode)
+        : step.productShades;
+      const gestures = typeof step.getGestures === 'function'
+        ? step.getGestures(currentMode)
+        : step.gestures;
+
+      document.getElementById('step-product-title').textContent = prodTitle;
+      document.getElementById('step-product-shades').textContent = prodShades;
+
+      document.getElementById('step-gestures-list').innerHTML = gestures
+        .map(g => `<li>${escapeHtml(g)}</li>`)
+        .join('');
+
+      document.getElementById('step-brush-label').textContent = step.brushLabel;
+
+      document.getElementById('btn-prev-step').disabled = currentStep === 0;
+      document.getElementById('btn-next-step').disabled = currentStep === total - 1;
+    }
+
+    /* =====================================================================
+       VUE 3 : PINCEAUX NOCIBÉ & MISE EN ÉVIDENCE DES ÉTAPES
+       ===================================================================== */
+    function getBrushSvgMarkup(iconType) {
+      if (iconType === 'round') {
+        return `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="13.5" y="18" width="5" height="10" rx="2" fill="#8C7E70"/>
+          <rect x="13.5" y="14" width="5" height="4" fill="#B85A3F"/>
+          <path d="M9.5,14 C8.5,6 23.5,6 22.5,14 Z" fill="#FFFFFF" stroke="#575049" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (iconType === 'angled') {
+        return `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="13.5" y="18" width="5" height="10" rx="2" fill="#8C7E70"/>
+          <rect x="13.5" y="14" width="5" height="4" fill="#B85A3F"/>
+          <path d="M10.5,14 L10.5,8.5 L21.5,5.5 L21.5,14 Z" fill="#FFFFFF" stroke="#575049" stroke-width="1.5"/>
+        </svg>`;
+      }
+      if (iconType === 'fluffy') {
+        return `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="14" y="18" width="4" height="10" rx="1.5" fill="#8C7E70"/>
+          <rect x="14" y="14" width="4" height="4" fill="#B85A3F"/>
+          <path d="M12,14 C11.5,7.5 20.5,7.5 20,14 Z" fill="#FFFFFF" stroke="#575049" stroke-width="1.5"/>
+        </svg>`;
+      }
+      return `<svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="14" y="18" width="4" height="10" rx="1.5" fill="#8C7E70"/>
+        <rect x="14" y="14" width="4" height="4" fill="#B85A3F"/>
+        <path d="M13,14 L13,8 Q16,6 19,8 L19,14 Z" fill="#FFFFFF" stroke="#575049" stroke-width="1.5"/>
+      </svg>`;
+    }
+
+    function selectBrushFilter(brushId) {
+      if (brushId === null || selectedBrushId === brushId) {
+        selectedBrushId = null;
+      } else {
+        selectedBrushId = brushId;
+      }
+      renderBrushesView();
+    }
+
+    function renderBrushesView() {
+      const resetBtn = document.getElementById('btn-reset-brush');
+      resetBtn.style.display = selectedBrushId !== null ? 'inline-block' : 'none';
+
+      document.getElementById('brushes-grid').innerHTML = BRUSHES_DATA.map(b => {
+        const isSelected = selectedBrushId === b.id;
+        const stepNames = b.steps.map(idx => STEPS_DATA[idx].shortTitle).join(' & ');
+        return `
+          <button type="button" class="brush-item-btn ${isSelected ? 'selected' : ''}" onclick="selectBrushFilter(${b.id})">
+            <div class="brush-top">
+              <div class="brush-thumb">${getBrushSvgMarkup(b.icon)}</div>
+              <div>
+                <div class="brush-num">${escapeHtml(b.order)}</div>
+                <h3 class="brush-title">${escapeHtml(b.name)}</h3>
+              </div>
+            </div>
+            <p class="brush-desc">${escapeHtml(b.role)}</p>
+            <div class="brush-steps-tag">Étapes associées : ${escapeHtml(stepNames)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const activeBrush = BRUSHES_DATA.find(b => b.id === selectedBrushId);
+      const headingEl = document.getElementById('linked-steps-heading');
+      if (activeBrush) {
+        headingEl.textContent = `Étapes associées au ${activeBrush.name}`;
+      } else {
+        headingEl.textContent = 'Étapes du protocole (toutes)';
+      }
+
+      document.getElementById('linked-steps-list').innerHTML = STEPS_DATA.map(step => {
+        const isLinked = activeBrush ? activeBrush.steps.includes(step.index) : false;
+        const rowClass = activeBrush
+          ? (isLinked ? 'linked-step-row highlighted' : 'linked-step-row dimmed')
+          : 'linked-step-row';
+
+        return `
+          <div class="${rowClass}">
+            <div class="linked-step-info">
+              <strong>${escapeHtml(step.shortTitle)} — ${escapeHtml(step.title)}</strong>
+              <span>${escapeHtml(step.brushLabel)}</span>
+            </div>
+            <button type="button" class="btn-open-step" onclick="goToStepFromOutside(${step.index})">
+              Ouvrir
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       VUE 4 : CHECKLIST PERSISTÉE EN LOCALSTORAGE
+       ===================================================================== */
+    function toggleChecklistItem(stepIndex) {
+      if (stepIndex < 0 || stepIndex >= STEPS_DATA.length) return;
+      if (checkedSteps.has(stepIndex)) {
+        checkedSteps.delete(stepIndex);
+      } else {
+        checkedSteps.add(stepIndex);
+      }
+      persistData();
+      renderChecklistView();
+      renderStepView();
+    }
+
+    function resetChecklist() {
+      checkedSteps.clear();
+      persistData();
+      renderChecklistView();
+      renderStepView();
+    }
+
+    function renderChecklistView() {
+      const total = STEPS_DATA.length;
+      document.getElementById('checklist-counter-sub').textContent = `${checkedSteps.size} sur ${total} étapes cochées`;
+
+      document.getElementById('checklist-container').innerHTML = STEPS_DATA.map(step => {
+        const checked = checkedSteps.has(step.index);
+        return `
+          <div class="checklist-row ${checked ? 'is-checked' : ''}">
+            <label class="checklist-label">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklistItem(${step.index})" />
+              <span class="checklist-text">${escapeHtml(step.shortTitle)} — ${escapeHtml(step.title)}</span>
+            </label>
+            <button type="button" class="btn-open-step" onclick="goToStepFromOutside(${step.index})">
+              Voir
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       UTILITAIRE D'ÉCHAPPEMENT HTML
+       ===================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    /* =====================================================================
+       INITIALISATION AU CHARGEMENT
+       ===================================================================== */
+    loadSavedData();
+    renderModeUI();
+    renderStepView();
+    renderBrushesView();
+    renderChecklistView();
+  </script>
+</body>
+</html>
